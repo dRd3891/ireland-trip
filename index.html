@@ -810,6 +810,12 @@ const SETUP = [
     ['restart', 'Restart test', 'Restart the phone, wait a day or two, open the app again. Her data should still be there.'],
     ['maps', 'Maps test', 'Tap “Take me there”. Apple Maps should open with directions. While on wifi, download offline maps for her cities.'],
     ['wallet', 'Boarding passes in Apple Wallet', 'The airline’s pass in Wallet is the main one. This app’s copy is the backup.'] ] },
+  { h: 'Security', s: [
+    ['passcode', 'Set a 6-digit passcode, plus Face ID', 'Settings, Face ID & Passcode (or Touch ID & Passcode). Her phone’s lock is what protects this app, which has no lock of its own.'],
+    ['findmy', 'Turn on Find My iPhone', 'Settings, tap her name, Find My, Find My iPhone. Turn on “Send Last Location” too.'],
+    ['nosecrets', 'Keep passport and card numbers out of the app', 'It only needs confirmation numbers, addresses, phone numbers and ticket screenshots.'],
+    ['filecare', 'Keep the trip file private', 'It holds everything and is not encrypted. Keep it only on your computer and phone, never by text or email, and delete the AirDrop or Downloads copies afterwards.'],
+    ['gh2fa', 'Check two-step sign-in on the GitHub account', 'That account controls the app’s code, so protect it with two-step sign-in. This is on your account, not her phone.'] ] },
   { h: 'Safety net', s: [
     ['backup', 'Make a backup trip file', 'Settings, Save or share trip file. AirDrop or Files it to your phone and your computer. Not by text.'],
     ['guide', 'Print the guide and practise once', 'Write your number on page 2. Have her do the four steps herself.'],
