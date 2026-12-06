@@ -413,7 +413,12 @@ const parseDate = s => { const [y, m, d] = s.split('-').map(Number); return new 
 const fmtDay = s => parseDate(s).toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long' });
 const fmtShort = s => parseDate(s).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' });
 const fmtTime = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${pad(m)} ${h < 12 ? 'am' : 'pm'}`; };
-const mapsUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+// On an iPhone/iPad, links open Apple Maps (already on the phone, and it can save maps for offline use).
+// Elsewhere they open Google Maps. Add ?apple=1 to the address to test the Apple version on a computer.
+const IS_APPLE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || /[?&]apple=1/.test(location.search);
+const mapsUrl = (q, directions) => IS_APPLE
+  ? 'https://maps.apple.com/?' + (directions ? 'daddr=' : 'q=') + encodeURIComponent(q) + (directions ? '&dirflg=d' : '')
+  : 'https://www.google.com/maps/' + (directions ? 'dir/?api=1&destination=' : 'search/?api=1&query=') + encodeURIComponent(q);
 const telHref = p => 'tel:' + String(p).replace(/[^\d+]/g, '');
 const dayDiff = (a, b) => Math.round((parseDate(a) - parseDate(b)) / 864e5);
 const todayStr = () => isoDate(new Date());
@@ -535,7 +540,7 @@ function renderHome() {
     $('homeNext').innerHTML = `<div class="welcome rise"><h2>Let’s put the trip in</h2><p>Add her flights, hotels, tickets and churches. Everything stays on this phone.</p><button class="btn go press" data-add="1">${icon('plus')}Add the first booking</button></div>`;
   } else if (up) {
     const btns = [];
-    if (up.address) btns.push(`<a class="btn go press" target="_blank" rel="noopener" href="${mapsUrl(up.address)}">${icon('pin')}Take me there</a>`);
+    if (up.address) btns.push(`<a class="btn go press" target="_blank" rel="noopener" href="${mapsUrl(up.address, true)}">${icon('pin')}Take me there</a>`);
     if ((up.files || []).length) btns.push(`<button class="btn press" data-open="${up.id}:0">${icon('qr')}Show ticket</button>`);
     btns.push(`<button class="btn press" data-detail="${up.id}">Details</button>`);
     $('homeNext').innerHTML = `<div class="next rise"><div class="when">Next · ${esc(whenPhrase(up))}</div><div class="what">${esc(up.title)}</div><div class="btns">${btns.join('')}</div></div>`;
@@ -589,7 +594,7 @@ function quickCard(it, tag, done) {
   if (it.address) parts.push(`<div class="row"><span class="k">Address</span>${esc(it.address)}</div>`);
   if (it.notes) parts.push(`<div class="row"><span class="k">Notes</span><span class="notes">${esc(it.notes)}</span></div>`);
   const acts = [];
-  if (it.address) acts.push(`<a class="btn go press" target="_blank" rel="noopener" href="${mapsUrl(it.address)}">${icon('pin')}Take me there</a>`);
+  if (it.address) acts.push(`<a class="btn go press" target="_blank" rel="noopener" href="${mapsUrl(it.address, true)}">${icon('pin')}Take me there</a>`);
   if (it.phone) acts.push(`<a class="btn press" href="${telHref(it.phone)}">${icon('call')}Call ${esc(it.phone)}</a>`);
   acts.push(`<button class="btn press" data-edit="${it.id}">${icon('edit')}Edit</button>`);
   const wl = whenLine(it);
@@ -648,7 +653,7 @@ function cardHtml(it, today) {
   if (it.address) rows.push(`<div class="row"><span class="k">Address</span>${esc(it.address)}</div>`);
   if (it.notes) rows.push(`<div class="row"><span class="k">Notes</span><span class="notes">${esc(it.notes)}</span></div>`);
   const acts = [];
-  if (it.address) acts.push(`<a class="btn go press" target="_blank" rel="noopener" href="${mapsUrl(it.address)}">${icon('pin')}Directions</a>`);
+  if (it.address) acts.push(`<a class="btn go press" target="_blank" rel="noopener" href="${mapsUrl(it.address, true)}">${icon('pin')}Directions</a>`);
   if (it.phone) acts.push(`<a class="btn press" href="${telHref(it.phone)}">${icon('call')}${esc(it.phone)}</a>`);
   acts.push(`<button class="btn press" data-edit="${it.id}">${icon('edit')}Edit</button>`);
   const thumbs = (it.files || []).map((f, i) => {
