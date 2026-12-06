@@ -284,6 +284,11 @@ textarea.in{min-height:100px;resize:vertical}
       <button class="btn go" id="goSetup">Open the checklist</button>
     </div>
     <div class="setrow">
+      <h4>Reminders in her calendar</h4>
+      <p>Makes a calendar file from her bookings. Open it on her iPhone to add every flight, Mass, bus and hotel to the Calendar app, with alerts that work with no signal. <span id="calInfo"></span></p>
+      <button class="btn go" id="doCal">Add trip to the calendar</button>
+    </div>
+    <div class="setrow">
       <h4>Send this trip to another phone</h4>
       <p>Makes one file with every booking and ticket image. Keep it as a backup, or open it in the app on another phone with “Load a trip file”.</p>
       <button class="btn go" id="doExport">Save or share trip file</button>
@@ -810,6 +815,10 @@ const SETUP = [
     ['restart', 'Restart test', 'Restart the phone, wait a day or two, open the app again. Her data should still be there.'],
     ['maps', 'Maps test', 'Tap “Take me there”. Apple Maps should open with directions. While on wifi, download offline maps for her cities.'],
     ['wallet', 'Boarding passes in Apple Wallet', 'The airline’s pass in Wallet is the main one. This app’s copy is the backup.'] ] },
+  { h: 'Reminders', s: [
+    ['calperm', 'Allow Calendar alerts on her phone', 'Settings, Notifications, Calendar: Allow Notifications on. Make sure no Focus or Do Not Disturb is blocking them.'],
+    ['caladd', 'Add the trip to her calendar', 'Settings in this app, “Add trip to the calendar”, then choose Calendar in the share menu and tap Add All. If that does nothing, AirDrop yourself the file from your computer. Pick the “On My iPhone” calendar if offered, otherwise the titles and addresses sync to her iCloud.'],
+    ['calcheck', 'Check one reminder', 'Open the Calendar app, tap a trip entry, and look for two alerts and the address. Redo this step after any booking changes.'] ] },
   { h: 'Security', s: [
     ['passcode', 'Set a 6-digit passcode, plus Face ID', 'Settings, Face ID & Passcode (or Touch ID & Passcode). Her phone’s lock is what protects this app, which has no lock of its own.'],
     ['findmy', 'Turn on Find My iPhone', 'Settings, tap her name, Find My, Find My iPhone. Turn on “Send Last Location” too.'],
@@ -829,6 +838,73 @@ function renderSetup() {
   $('setupBody').innerHTML = SETUP.map(g => `<div class="sec">${esc(g.h)}</div>` + g.s.map(([id, t, d]) =>
     `<label class="chk${meta.setup?.[id] ? ' done' : ''}"><input type="checkbox" data-step="${id}"${meta.setup?.[id] ? ' checked' : ''}><div><b>${esc(t)}</b><span>${esc(d)}</span></div></label>`).join('')).join('');
   setupProgress();
+}
+
+// ---- Calendar reminders: one .ics file; the iPhone's own Calendar fires the alerts, so they work offline ----
+const TILE_FOR = { flight: 'Boarding pass', stay: 'My hotel', service: 'Churches & Mass', site: 'Churches & Mass', transport: 'Train & bus', ticket: 'Tickets', info: 'Phone numbers', other: 'My whole trip' };
+const icsEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+function icsFold(line) {
+  const cp = Array.from(line), out = []; let cur = cp.splice(0, 60).join('');
+  out.push(cur); while (cp.length) out.push(' ' + cp.splice(0, 59).join(''));
+  return out.join('\r\n');
+}
+const icsDT = (d, t) => d.replace(/-/g, '') + 'T' + (t || '00:00').replace(':', '') + '00';
+function shiftMin(d, t, mins) {
+  const [y, m, dd] = d.split('-').map(Number), [h, mi] = (t || '00:00').split(':').map(Number);
+  const x = new Date(y, m - 1, dd, h, mi + mins); return { d: isoDate(x), t: `${pad(x.getHours())}:${pad(x.getMinutes())}` };
+}
+// minutes before the start that land on 6 pm the evening before
+function eveningBefore(d, t) {
+  const [y, m, dd] = d.split('-').map(Number), [h, mi] = (t || '00:00').split(':').map(Number);
+  return `-PT${Math.round((new Date(y, m - 1, dd, h, mi) - new Date(y, m - 1, dd - 1, 18, 0)) / 60000)}M`;
+}
+function buildIcs() {
+  const ev = [];
+  const hint = it => `Open the green My Ireland Trip app and tap “${TILE_FOR[it.type] || 'My whole trip'}”.`;
+  const details = it => [it.ref ? 'Confirmation: ' + it.ref : '', it.phone ? 'Phone: ' + it.phone : '', it.notes || '', hint(it)].filter(Boolean).join('\n');
+  for (const it of items) {
+    if (!it.date || it.type === 'info') continue;
+    const base = { loc: it.address || '', desc: details(it) };
+    if (it.type === 'stay') {
+      const t = it.time || '15:00';
+      ev.push({ ...base, uid: it.id + '-in', title: 'Check-in: ' + it.title, d: it.date, t, mins: 30, alarms: ['-PT2H', '-PT30M'] });
+      if (it.endDate) ev.push({ ...base, uid: it.id + '-out', title: 'Check-out: ' + it.title, d: it.endDate, t: '', allDay: true, alarms: ['-PT6H', 'PT8H'] });
+      continue;
+    }
+    const ahead = { flight: ['-P1D', '-PT4H'], service: ['EVE', '-PT1H'], site: ['EVE', '-PT1H'] }[it.type] || ['-PT1H', '-PT15M'];
+    if (it.time) ev.push({ ...base, uid: it.id, title: it.title, d: it.date, t: it.time, mins: 60, alarms: ahead.map(a => a === 'EVE' ? eveningBefore(it.date, it.time) : a) });
+    else ev.push({ ...base, uid: it.id, title: it.title, d: it.date, end: it.endDate, t: '', allDay: true, alarms: ['-PT6H', 'PT8H'] });
+  }
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ireland Trip//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc(meta.name || 'My Ireland Trip')];
+  let alarms = 0;
+  for (const e of ev) {
+    L.push('BEGIN:VEVENT', `UID:${e.uid}@ireland-trip`, `DTSTAMP:${stamp}`);
+    if (e.allDay) {
+      L.push(`DTSTART;VALUE=DATE:${e.d.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${shiftMin(e.end || e.d, '00:00', 1440).d.replace(/-/g, '')}`);
+    } else {
+      const end = shiftMin(e.d, e.t, e.mins);
+      L.push(`DTSTART:${icsDT(e.d, e.t)}`, `DTEND:${icsDT(end.d, end.t)}`);
+    }
+    L.push('SUMMARY:' + icsEsc(e.title)); if (e.loc) L.push('LOCATION:' + icsEsc(e.loc)); L.push('DESCRIPTION:' + icsEsc(e.desc));
+    for (const a of e.alarms) { L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(e.title), 'TRIGGER:' + a, 'END:VALARM'); alarms++; }
+    L.push('END:VEVENT');
+  }
+  L.push('END:VCALENDAR');
+  return { text: L.map(icsFold).join('\r\n') + '\r\n', events: ev.length, alarms };
+}
+function updateCalInfo() {
+  const n = buildIcs();
+  $('calInfo').textContent = n.events ? `${n.events} calendar entries with ${n.alarms} alerts will be made from the bookings that have a date.` : 'Add bookings with dates first, then come back here.';
+}
+async function doCalendar() {
+  const r = buildIcs(); if (!r.events) { toast('No dated bookings yet'); return; }
+  const file = new File([r.text], 'ireland-trip-reminders.ics', { type: 'text/calendar' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Trip reminders' }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const url = URL.createObjectURL(file); const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000); toast('Calendar file saved');
 }
 
 async function doExport() {
@@ -902,7 +978,8 @@ async function init() {
   $('goSites').onclick = () => { renderSites(); sheet('sites', true); };
   $('sitesBack').onclick = () => { sheet('sites', false); if ($('trip').classList.contains('on')) renderTrip(); };
   $('siteList').onclick = e => { const b = e.target.closest('[data-addsite]'); if (b) addSite(+b.dataset.addsite); };
-  $('goSettings').onclick = () => { $('sName').value = meta.name || ''; $('creditList').innerHTML = PLACES.filter(p => p.credit).map(p => esc(p.credit)).join('<br><br>'); sheet('settings', true); };
+  $('doCal').onclick = doCalendar;
+  $('goSettings').onclick = () => { updateCalInfo(); $('sName').value = meta.name || ''; $('creditList').innerHTML = PLACES.filter(p => p.credit).map(p => esc(p.credit)).join('<br><br>'); sheet('settings', true); };
   $('goSetup').onclick = () => { renderSetup(); sheet('setup', true); };
   $('setupBack').onclick = () => sheet('setup', false);
   $('setupBody').onchange = async e => {
