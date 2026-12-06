@@ -148,6 +148,11 @@ textarea.in{min-height:100px;resize:vertical}
 .setrow p{margin:0 0 12px;color:var(--muted);font-size:1rem}
 .warn{background:#fff3d6;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:1rem}
 .added{color:var(--green);font-weight:800;padding:14px 4px}
+.chk{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:14px;padding:14px;margin:8px 0;cursor:pointer}
+.chk input{flex:none;width:30px;height:30px;margin:2px 0 0;accent-color:var(--green)}
+.chk b{display:block;font-size:1.1rem;line-height:1.25}
+.chk span{display:block;color:var(--muted);font-size:1rem;margin-top:3px}
+.chk.done b{text-decoration:line-through;color:var(--muted)}
 
 #viewer{background:#fff;z-index:30}
 #viewer .bar{background:var(--ink);color:#fff}
@@ -274,6 +279,11 @@ textarea.in{min-height:100px;resize:vertical}
       <input class="in" id="sName" placeholder="My Ireland Trip">
     </div>
     <div class="setrow">
+      <h4>Setup checklist (for the helper)</h4>
+      <p>Every step for getting this phone ready for the trip, including mobile data. Your ticks are saved on this phone.</p>
+      <button class="btn go" id="goSetup">Open the checklist</button>
+    </div>
+    <div class="setrow">
       <h4>Send this trip to another phone</h4>
       <p>Makes one file with every booking and ticket image. Keep it as a backup, or open it in the app on another phone with “Load a trip file”.</p>
       <button class="btn go" id="doExport">Save or share trip file</button>
@@ -298,6 +308,16 @@ textarea.in{min-height:100px;resize:vertical}
       <p>Erases every booking and ticket from this phone.</p>
       <button class="btn" id="doClear" style="background:#f8e3e1;color:var(--red)">Erase everything</button>
     </div>
+  </div>
+</section>
+
+<!-- ============ SETUP CHECKLIST SHEET ============ -->
+<section class="sheet" id="setup">
+  <div class="bar"><button id="setupBack"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button><h2>Setup checklist</h2></div>
+  <div class="wrap">
+    <p class="hint" id="setupProg"></p>
+    <div id="setupBody"></div>
+    <div style="height:30px"></div>
   </div>
 </section>
 
@@ -765,6 +785,46 @@ async function buildExport() {
   }
   return JSON.stringify({ app: 'ireland-trip', version: 1, meta, items: out });
 }
+// ---- Setup checklist (for whoever is helping set up the phone) ----
+const SETUP = [
+  { h: 'Before you sit down', s: [
+    ['docs', 'Gather her paperwork', 'Flights, hotels, tickets, Mass and tour times, phone numbers. Leave passport and card numbers out; the app does not need them.'],
+    ['ios', 'Check her iPhone', 'Current iOS, on wifi, about 100 MB free, Safari still on it.'] ] },
+  { h: 'Put the app on her phone (on wifi)', s: [
+    ['safari', 'Open Safari and go to drd3891.github.io/ireland-trip', 'Safari, not Chrome. Wait for it to finish loading (about 9 MB).'],
+    ['addhome', 'Share, then Add to Home Screen, then Add', 'From now on open it only from the green icon. Safari and the icon keep separate storage.'] ] },
+  { h: 'Enter her bookings', s: [
+    ['enter', 'Add each booking from the green icon', 'Use “Add something”, or load a trip file from Settings. Attach ticket screenshots; they work better than PDFs.'],
+    ['sites', 'Swap the starter holy sites for her real stops', 'Holy sites list, then “Add to my trip”.'] ] },
+  { h: 'Phone and mobile data', s: [
+    ['model', 'Find her iPhone model', 'Settings, General, About, Model Name. eSIM needs iPhone XS or newer. An older phone needs her carrier’s travel pass instead.'],
+    ['unlocked', 'Check it is unlocked', 'Settings, General, About, Carrier Lock should say “No SIM restrictions”. If not, her carrier can unlock it for free.'],
+    ['carrier', 'Ask her carrier about a Europe travel pass', 'Seen in 2026: about CA$60 to $90 for 30 days. Prices change, so check the live price.'],
+    ['plan', 'Choose a data plan', 'Best value is usually a 30-day eSIM with 10 to 20 GB (about US$12 to $25 in 2026). Take 20 GB if she will video-call daily. Check it lasts the whole trip, and whether the days count from install or from landing.'],
+    ['esim', 'Install the eSIM at home, on wifi', 'Do it together and test it before the flight.'],
+    ['roam', 'Protect her bill', 'Data Roaming OFF on her normal Canadian line. Set Cellular Data to the eSIM line, with Data Roaming ON for that line only.'],
+    ['wifical', 'Turn on Wi-Fi Calling', 'So calls work on hotel wifi.'],
+    ['support', 'Write the plan’s support contact on her guide', 'Page 2, next to your phone number.'] ] },
+  { h: 'Prove it works', s: [
+    ['air', 'Airplane Mode test', 'Turn on Airplane Mode, close the app fully, open it again. Check Boarding pass, My hotel, Today and My whole trip.'],
+    ['restart', 'Restart test', 'Restart the phone, wait a day or two, open the app again. Her data should still be there.'],
+    ['maps', 'Maps test', 'Tap “Take me there”. Apple Maps should open with directions. While on wifi, download offline maps for her cities.'],
+    ['wallet', 'Boarding passes in Apple Wallet', 'The airline’s pass in Wallet is the main one. This app’s copy is the backup.'] ] },
+  { h: 'Safety net', s: [
+    ['backup', 'Make a backup trip file', 'Settings, Save or share trip file. AirDrop or Files it to your phone and your computer. Not by text.'],
+    ['guide', 'Print the guide and practise once', 'Write your number on page 2. Have her do the four steps herself.'],
+    ['dayBefore', 'The day before she leaves', 'Open the app once on wifi so it has the latest version. Then avoid changes while she is away.'] ] },
+];
+function setupProgress() {
+  const all = SETUP.flatMap(g => g.s), n = all.filter(([id]) => meta.setup?.[id]).length;
+  $('setupProg').textContent = n === all.length ? 'All done. Safe travels!' : `${n} of ${all.length} done. Tap a step to tick it off.`;
+}
+function renderSetup() {
+  $('setupBody').innerHTML = SETUP.map(g => `<div class="sec">${esc(g.h)}</div>` + g.s.map(([id, t, d]) =>
+    `<label class="chk${meta.setup?.[id] ? ' done' : ''}"><input type="checkbox" data-step="${id}"${meta.setup?.[id] ? ' checked' : ''}><div><b>${esc(t)}</b><span>${esc(d)}</span></div></label>`).join('')).join('');
+  setupProgress();
+}
+
 async function doExport() {
   if (!items.length) { toast('Nothing to share yet'); return; }
   const json = await buildExport();
@@ -837,6 +897,14 @@ async function init() {
   $('sitesBack').onclick = () => { sheet('sites', false); if ($('trip').classList.contains('on')) renderTrip(); };
   $('siteList').onclick = e => { const b = e.target.closest('[data-addsite]'); if (b) addSite(+b.dataset.addsite); };
   $('goSettings').onclick = () => { $('sName').value = meta.name || ''; $('creditList').innerHTML = PLACES.filter(p => p.credit).map(p => esc(p.credit)).join('<br><br>'); sheet('settings', true); };
+  $('goSetup').onclick = () => { renderSetup(); sheet('setup', true); };
+  $('setupBack').onclick = () => sheet('setup', false);
+  $('setupBody').onchange = async e => {
+    const c = e.target.closest('input[data-step]'); if (!c) return;
+    meta.setup = { ...(meta.setup || {}), [c.dataset.step]: c.checked };
+    c.closest('.chk').classList.toggle('done', c.checked); setupProgress();
+    try { await Store.setMeta('trip', meta); } catch (_) {}
+  };
   $('setBack').onclick = async () => { meta.name = $('sName').value.trim() || 'My Ireland Trip'; await Store.setMeta('trip', meta); renderHome(); if ($('trip').classList.contains('on')) renderTrip(); sheet('settings', false); };
   $('chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; renderTrip(); };
 
