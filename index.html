@@ -20,9 +20,10 @@
   --glass:linear-gradient(90deg,#8b1e2d 0 16.6%,#e2a72e 0 33.3%,#1f6f8b 0 50%,#3aa76d 0 66.6%,#5b2a86 0 83.3%,#c4572b 0);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(16px * var(--scale,1))}
 html,body{margin:0;height:100%}
 body{
-  font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font:1.125rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color:var(--ink);background:var(--cream);
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
@@ -39,7 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .home-top::after{content:'';display:block;height:5px;width:120px;margin:10px auto 0;border-radius:3px;background:var(--glass)}
 .home-top .count{font-size:1.35rem;font-weight:700;margin-top:4px}
 .bigbtn{
-  flex:1;margin:22px 6px 26px;min-height:48vh;border:0;border-radius:50% 50% 32px 32px / 38% 38% 32px 32px;
+  flex:none;margin:20px 6px 26px;min-height:30vh;border:0;border-radius:50% 50% 32px 32px / 38% 38% 32px 32px;
   background:var(--cream);color:var(--green-d);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
   box-shadow:0 0 0 6px var(--gold),0 14px 0 6px var(--green-d),0 22px 40px rgba(0,0,0,.28);
@@ -48,12 +49,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bigbtn:active{transform:translateY(8px);box-shadow:0 0 0 6px var(--gold),0 6px 0 6px var(--green-d),0 8px 16px rgba(0,0,0,.25)}
 .bigbtn .big{font-family:var(--serif);font-size:clamp(2.4rem,12vw,3.6rem);font-weight:700;letter-spacing:.04em;line-height:1}
 .bigbtn .sub{font-size:1.15rem;color:var(--muted)}
-.bigbtn svg{width:96px;height:96px;color:var(--green);margin-top:18px}
+.bigbtn svg{width:70px;height:70px;color:var(--green);margin-top:22px}
 .next{
   background:rgba(255,255,255,.12);border-radius:var(--r);padding:12px 16px;text-align:center;min-height:64px;
 }
 .next .lab{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
 .next .what{font-size:1.1rem;font-weight:600}
+.aa{position:absolute;right:0;top:0;background:rgba(255,255,255,.16);border:0;border-radius:12px;color:#fff;padding:8px 14px;font-weight:800;font-size:1.05rem}
+.home-top{position:relative}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
+.tile{
+  background:var(--cream);color:var(--green-d);border:0;border-radius:20px;padding:14px 12px;min-height:118px;text-align:left;
+  display:flex;flex-direction:column;justify-content:space-between;gap:6px;border-left:8px solid var(--gold);
+  box-shadow:0 6px 0 var(--green-d);
+}
+.tile:active{transform:translateY(5px);box-shadow:0 1px 0 var(--green-d)}
+.tile .ti{font-size:2rem;line-height:1}
+.tile .tl{font-family:var(--serif);font-weight:700;font-size:1.25rem;line-height:1.15}
+.tile .ts{font-size:.9rem;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+.tile.wide{grid-column:1 / -1;min-height:0}
 .home-foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
 .linkbtn{background:none;border:0;color:#fff;opacity:.85;text-decoration:underline;padding:8px 4px;font-size:1rem}
 
@@ -96,9 +110,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .act{
   border:2px solid var(--green);color:var(--green);background:#fff;text-decoration:none;
-  border-radius:12px;padding:9px 14px;font-weight:700;font-size:1rem;display:inline-block;
+  border-radius:12px;padding:12px 16px;font-weight:700;font-size:1rem;display:inline-block;
 }
 .act.solid{background:var(--green);color:#fff}
+.qtag{display:inline-block;background:var(--green);color:#fff;border-radius:8px;padding:3px 10px;font-weight:800;font-size:.85rem;letter-spacing:.05em;margin-bottom:8px}
+.qtag.now{background:var(--gold);color:#3b2a00}
+.card.q{padding:18px 18px 16px}
+.card.q.done{opacity:.62}
+.card.q h3{font-size:1.4rem}
+.bigimg{display:block;width:100%;padding:0;margin-top:14px;border:3px solid var(--green);border-radius:14px;background:#fff;overflow:hidden}
+.bigimg img{display:block;width:100%;height:auto}
+.bigimg small{display:block;background:var(--green);color:#fff;font-weight:700;padding:6px;font-size:.9rem}
+.act.big{display:block;width:100%;text-align:center;font-size:1.15rem;padding:14px;margin-top:14px}
+.act.lg{padding:14px 18px;font-size:1.1rem}
+.sec{margin:22px 0 8px;font-weight:700;color:var(--muted);font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
 .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .thumb{
   width:96px;height:96px;border-radius:12px;border:2px solid var(--green);background:#fff center/cover no-repeat;
@@ -153,6 +178,7 @@ textarea.in{min-height:96px;resize:vertical}
 <section class="screen on" id="home">
   <div class="wrap">
     <div class="home-top">
+      <button class="aa" id="aaHome" aria-label="Change text size">Aa</button>
       <h1 id="homeTitle">My Ireland Trip</h1>
       <div class="count" id="homeCount">&nbsp;</div>
     </div>
@@ -169,6 +195,8 @@ textarea.in{min-height:96px;resize:vertical}
 
     <div class="next" id="homeNext"><div class="lab">Next up</div><div class="what">&nbsp;</div></div>
 
+    <div class="tiles" id="tiles"></div>
+
     <div class="home-foot">
       <button class="linkbtn" id="goAdd">+ Add something</button>
       <button class="linkbtn" id="goSites">Holy sites</button>
@@ -182,10 +210,21 @@ textarea.in{min-height:96px;resize:vertical}
   <div class="bar">
     <button id="tripBack" aria-label="Back to home">&larr; Home</button>
     <h2 id="tripTitle">My trip</h2>
+    <button data-aa="1" aria-label="Change text size">Aa</button>
   </div>
   <div class="chips" id="chips"></div>
   <div class="wrap" id="list" style="padding-bottom:96px"></div>
   <button class="fab" id="fabAdd">+ Add</button>
+</section>
+
+<!-- ============ QUICK VIEW ============ -->
+<section class="screen" id="quick">
+  <div class="bar">
+    <button id="quickBack" aria-label="Back to home">&larr; Home</button>
+    <h2 id="quickTitle"></h2>
+    <button data-aa="1" aria-label="Change text size">Aa</button>
+  </div>
+  <div class="wrap" id="qlist" style="padding-bottom:40px"></div>
 </section>
 
 <!-- ============ EDIT SHEET ============ -->
@@ -357,6 +396,16 @@ const dayDiff = (a, b) => Math.round((parseDate(a) - parseDate(b)) / 864e5);
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
 
+const QUICK = [
+  { id: 'today',     ico: '📅', label: 'Today' },
+  { id: 'flight',    ico: '✈️', label: 'Boarding pass',  types: ['flight'] },
+  { id: 'stay',      ico: '🏨', label: 'My hotel',       types: ['stay'] },
+  { id: 'transport', ico: '🚆', label: 'Train & bus',    types: ['transport'] },
+  { id: 'ticket',    ico: '🎟️', label: 'Tickets',        types: ['ticket'] },
+  { id: 'church',    ico: '⛪', label: 'Churches & Mass', types: ['site', 'service'] },
+  { id: 'info',      ico: '☎️', label: 'Phone numbers',  types: ['info'], wide: true },
+];
+const SCALES = [1, 1.2, 1.4];
 const TYPES = {
   flight:    { ico: '✈️', label: 'Flights',   chip: 'Flights' },
   stay:      { ico: '🏨', label: 'Stays',     chip: 'Stays' },
@@ -369,11 +418,12 @@ const TYPES = {
 };
 
 /* ========================================================= state */
-let items = [], meta = { name: 'My Ireland Trip' }, filter = 'all', editing = null, pending = [], blobUrls = [];
+let quickId = null, items = [], meta = { name: 'My Ireland Trip', scale: 1 }, filter = 'all', editing = null, pending = [], blobUrls = [];
 
 async function load() {
   items = (await Store.all()) || [];
   const m = await Store.getMeta('trip'); if (m) meta = { ...meta, ...m };
+  applyScale();
 }
 const stamp = it => it.date ? `${it.date}T${it.time || '00:00'}` : null;
 const sorted = list => [...list].sort((a, b) => {
@@ -390,6 +440,82 @@ function show(id) {
   if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
 }
 function sheet(id, on) { $(id).classList.toggle('on', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) $(id).scrollTop = 0; }
+
+/* ========================================================= TEXT SIZE */
+function applyScale() { document.documentElement.style.setProperty('--scale', meta.scale || 1); }
+async function cycleScale() {
+  const i = SCALES.indexOf(meta.scale || 1); meta.scale = SCALES[(i + 1) % SCALES.length]; applyScale();
+  try { await Store.setMeta('trip', meta); } catch (_) {}
+  toast(['Normal text', 'Larger text', 'Largest text'][SCALES.indexOf(meta.scale)]);
+}
+
+/* ========================================================= QUICK ACCESS */
+const todayStr = () => isoDate(new Date());
+const matchToday = it => { const t = todayStr(); return it.date && (it.date === t || (it.endDate && it.date <= t && t <= it.endDate)); };
+const matchQuick = def => items.filter(i => def.id === 'today' ? matchToday(i) : def.types.includes(i.type));
+function ordered(list) {
+  const t = todayStr(), live = [], past = [];
+  for (const it of list) { const end = it.endDate || it.date; (!end || end >= t ? live : past).push(it); }
+  return { live: sorted(live), past: sorted(past) };
+}
+const shortWhen = it => it.date ? (it.date === todayStr() ? 'Today' : fmtShort(it.date)) + (it.time ? ' ' + fmtTime(it.time) : '') : '';
+function tileSub(def, list) {
+  if (def.id === 'today') return list.length === 1 ? '1 thing today' : `${list.length} things today`;
+  const f = ordered(list).live[0];
+  if (!f) return 'All done';
+  if (['flight', 'transport', 'ticket'].includes(def.id)) return shortWhen(f) || f.title;
+  return f.title;
+}
+function renderTiles() {
+  const out = [];
+  for (const def of QUICK) {
+    const list = matchQuick(def);
+    if (!list.length) continue;
+    out.push(`<button class="tile${def.wide ? ' wide' : ''}" data-q="${def.id}"><span class="ti">${def.ico}</span><span class="tl">${esc(def.label)}</span><span class="ts">${esc(tileSub(def, list))}</span></button>`);
+  }
+  $('tiles').innerHTML = out.join('');
+}
+function quickCard(it, tag, done) {
+  const T = TYPES[it.type] || TYPES.other;
+  const when = it.type === 'stay'
+    ? [it.date ? 'Check-in ' + fmtShort(it.date) + (it.time ? ' ' + fmtTime(it.time) : '') : '', it.endDate ? 'Check-out ' + fmtShort(it.endDate) : ''].filter(Boolean).join('  ·  ')
+    : [it.date ? fmtShort(it.date) : '', fmtTime(it.time)].filter(Boolean).join('  ·  ');
+  const parts = [];
+  if (it.ref) parts.push(`<div class="row"><span class="k">Confirmation number (tap to copy)</span><button class="ref" data-copy="${esc(it.ref)}">${esc(it.ref)}</button></div>`);
+  (it.files || []).forEach((f, i) => {
+    if ((f.type || '').startsWith('image/')) {
+      const u = URL.createObjectURL(f.blob); blobUrls.push(u);
+      parts.push(`<button class="bigimg" data-open="${it.id}:${i}" aria-label="Show ${esc(f.name)} full screen"><img alt="${esc(f.name)}" src="${u}"><small>Tap to make it bigger</small></button>`);
+    } else parts.push(`<button class="act solid big" data-open="${it.id}:${i}">📄 Open ${esc(f.name || 'ticket')}</button>`);
+  });
+  if (it.address) parts.push(`<div class="row"><span class="k">Address</span>${esc(it.address)}</div>`);
+  if (it.notes) parts.push(`<div class="row"><span class="k">Notes</span><span class="notes">${esc(it.notes)}</span></div>`);
+  const acts = [];
+  if (it.address) acts.push(`<a class="act solid lg" target="_blank" rel="noopener" href="${mapsUrl(it.address)}">📍 Take me there</a>`);
+  if (it.phone) acts.push(`<a class="act lg" href="${telHref(it.phone)}">📞 Call ${esc(it.phone)}</a>`);
+  acts.push(`<button class="act lg" data-edit="${it.id}">✏️ Edit</button>`);
+  return `<article class="card q${done ? ' done' : ''}${(it.type === 'site' || it.type === 'service') ? ' holy' : ''}">
+    ${tag ? `<span class="qtag${tag === 'NOW' || tag === 'TODAY' ? ' now' : ''}">${tag}</span>` : ''}
+    <div class="ch"><div class="ico">${T.ico}</div><div class="ct"><h3>${esc(it.title)}</h3>${when ? `<div class="when">${esc(when)}</div>` : ''}</div></div>
+    ${parts.join('')}
+    <div class="acts">${acts.join('')}</div></article>`;
+}
+function renderQuick(id) {
+  releaseUrls();
+  const def = QUICK.find(q => q.id === id); if (!def) return;
+  quickId = id; $('quickTitle').textContent = def.label;
+  const list = matchQuick(def); const { live, past } = ordered(list);
+  if (!list.length) { $('qlist').innerHTML = '<div class="empty"><p>Nothing here yet.</p></div>'; return; }
+  const t = todayStr(); let html = '';
+  live.forEach((it, n) => {
+    const nowish = matchToday(it);
+    const tag = def.id === 'today' ? '' : (n === 0 ? (nowish ? (it.type === 'stay' ? 'NOW' : 'TODAY') : 'NEXT UP') : '');
+    html += quickCard(it, tag, false);
+  });
+  if (past.length) { html += '<div class="sec">Already done</div>'; past.forEach(it => { html += quickCard(it, '', true); }); }
+  $('qlist').innerHTML = html;
+}
+function refreshViews() { renderHome(); if ($('trip').classList.contains('on')) renderTrip(); if ($('quick').classList.contains('on')) renderQuick(quickId); }
 
 /* ========================================================= HOME */
 function renderHome() {
@@ -415,6 +541,7 @@ function renderHome() {
     const when = up.date === today ? 'Today' : fmtShort(up.date);
     box.textContent = `${TYPES[up.type]?.ico || ''} ${up.title}  ·  ${when}${up.time ? ' ' + fmtTime(up.time) : ''}`;
   } else box.textContent = items.length ? 'Nothing coming up' : 'Tap “+ Add something” to begin';
+  renderTiles();
 }
 
 /* ========================================================= TRIP */
@@ -546,8 +673,7 @@ async function saveItem() {
     files: pending,
   };
   try { await Store.put(it); } catch (e) { toast('Could not save. Phone storage may be full.'); return; }
-  await load(); sheet('edit', false); renderHome(); renderChips();
-  if ($('trip').classList.contains('on')) renderTrip();
+  await load(); sheet('edit', false); refreshViews();
   toast('Saved ✓');
 }
 
@@ -605,13 +731,19 @@ function sampleItems() {
 
 /* ========================================================= wire up */
 async function init() {
-  await Store.init(); await load(); renderHome();
+  await Store.init();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (_) {} // ask the phone not to clear saved tickets
+  await load(); renderHome();
   if (!Store.persistent) $('storeWarn').innerHTML = '<div class="warn">⚠️ This browser is not letting the app save. Open it in Safari or Chrome, not inside another app.</div>';
 
   $('goTrip').onclick = () => { renderTrip(); show('trip'); };
   $('tripBack').onclick = () => { renderHome(); show('home'); };
   $('goAdd').onclick = () => openEdit(null);
   $('fabAdd').onclick = () => openEdit(null);
+  $('tiles').onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; renderQuick(b.dataset.q); show('quick'); };
+  $('quickBack').onclick = () => { releaseUrls(); renderHome(); show('home'); };
+  $('aaHome').onclick = cycleScale;
+  document.addEventListener('click', e => { if (e.target.closest('[data-aa]')) cycleScale(); });
   $('goSites').onclick = () => { renderSites(); sheet('sites', true); };
   $('sitesBack').onclick = () => { sheet('sites', false); if ($('trip').classList.contains('on')) renderTrip(); };
   $('siteList').onclick = e => { const b = e.target.closest('[data-addsite]'); if (b) addSite(+b.dataset.addsite); };
@@ -619,12 +751,13 @@ async function init() {
   $('setBack').onclick = async () => { meta.name = $('sName').value.trim() || 'My Ireland Trip'; await Store.setMeta('trip', meta); renderHome(); if ($('trip').classList.contains('on')) renderTrip(); sheet('settings', false); };
 
   $('chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; renderTrip(); };
-  $('list').onclick = async e => {
+  const listClick = async e => {
     const c = e.target.closest('[data-copy]'); if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast('Copied ✓'); } catch (_) { toast('Press and hold the number to copy'); } return; }
     const o = e.target.closest('[data-open]'); if (o) { const [id, i] = o.dataset.open.split(':'); openFile(id, +i); return; }
     const ed = e.target.closest('[data-edit]'); if (ed) { openEdit(ed.dataset.edit); return; }
     if (e.target.closest('[data-add]')) openEdit(null);
   };
+  $('list').onclick = listClick; $('qlist').onclick = listClick;
 
   $('fType').onchange = syncTypeUi;
   $('editCancel').onclick = () => sheet('edit', false);
@@ -632,7 +765,7 @@ async function init() {
   $('delItem').onclick = async () => {
     const b = $('delItem');
     if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for good'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Delete this'; }, 4000); return; }
-    b.dataset.armed = ''; await Store.del(editing.id); await load(); sheet('edit', false); renderHome(); renderTrip(); toast('Deleted');
+    b.dataset.armed = ''; await Store.del(editing.id); await load(); sheet('edit', false); refreshViews(); toast('Deleted');
   };
   $('pickFiles').onclick = () => $('fFiles').click();
   $('fFiles').onchange = e => { for (const f of e.target.files) pending.push({ name: f.name, type: f.type || (f.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'), blob: f }); e.target.value = ''; renderFileList(); };
@@ -650,8 +783,9 @@ async function init() {
   };
 
   // Keep the "next up" line and today's highlight fresh when she comes back to the app.
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderHome(); if ($('trip').classList.contains('on')) renderTrip(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshViews(); });
   window.addEventListener('hashchange', () => { if (location.hash === '#home') show('home'); });
+  $('homeTitle').textContent = meta.name || 'My Ireland Trip';
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { try { navigator.serviceWorker.register('sw.js'); } catch (_) {} }
 }

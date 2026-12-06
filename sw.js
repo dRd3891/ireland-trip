@@ -1,6 +1,6 @@
 // Offline support: keep the app files on the phone so it opens with no signal.
 // Trip data and ticket images live in the phone's own storage (IndexedDB), not here.
-const CACHE = 'ireland-trip-v4';
+const CACHE = 'ireland-trip-v6';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
