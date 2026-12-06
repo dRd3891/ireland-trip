@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Ireland Trip</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5d3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ireland">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --green:#0b5d3b; --green-d:#073d27; --cream:#f7f3e8; --card:#ffffff;
+  --gold:#e2a72e; --ink:#1c2a22; --muted:#5d6b62; --line:#e3dccb; --red:#b3261e;
+  --r:18px;
+  --serif:Georgia,'Palatino Linotype','Book Antiqua',serif;
+  --glass:linear-gradient(90deg,#8b1e2d 0 16.6%,#e2a72e 0 33.3%,#1f6f8b 0 50%,#3aa76d 0 66.6%,#5b2a86 0 83.3%,#c4572b 0);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--cream);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button{font:inherit;color:inherit;cursor:pointer}
+.screen{display:none;min-height:100%}
+.screen.on{display:block}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+
+/* ---------- Home ---------- */
+#home{background:var(--green);color:#fff;min-height:100vh}
+#home .wrap{min-height:100vh;display:flex;flex-direction:column;padding-top:22px;padding-bottom:20px}
+.home-top{text-align:center}
+.home-top h1{margin:0;font-family:var(--serif);font-size:1.15rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.92}
+.home-top::after{content:'';display:block;height:5px;width:120px;margin:10px auto 0;border-radius:3px;background:var(--glass)}
+.home-top .count{font-size:1.35rem;font-weight:700;margin-top:4px}
+.bigbtn{
+  flex:1;margin:22px 6px 26px;min-height:48vh;border:0;border-radius:50% 50% 32px 32px / 38% 38% 32px 32px;
+  background:var(--cream);color:var(--green-d);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 0 0 6px var(--gold),0 14px 0 6px var(--green-d),0 22px 40px rgba(0,0,0,.28);
+  transition:transform .08s,box-shadow .08s;
+}
+.bigbtn:active{transform:translateY(8px);box-shadow:0 0 0 6px var(--gold),0 6px 0 6px var(--green-d),0 8px 16px rgba(0,0,0,.25)}
+.bigbtn .big{font-family:var(--serif);font-size:clamp(2.4rem,12vw,3.6rem);font-weight:700;letter-spacing:.04em;line-height:1}
+.bigbtn .sub{font-size:1.15rem;color:var(--muted)}
+.bigbtn svg{width:96px;height:96px;color:var(--green);margin-top:18px}
+.next{
+  background:rgba(255,255,255,.12);border-radius:var(--r);padding:12px 16px;text-align:center;min-height:64px;
+}
+.next .lab{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.next .what{font-size:1.1rem;font-weight:600}
+.home-foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.linkbtn{background:none;border:0;color:#fff;opacity:.85;text-decoration:underline;padding:8px 4px;font-size:1rem}
+
+/* ---------- Trip ---------- */
+.bar{
+  position:sticky;top:0;z-index:5;background:var(--green);color:#fff;
+  padding:calc(env(safe-area-inset-top)*0 + 10px) 14px;display:flex;align-items:center;gap:10px;
+}
+.bar h2{margin:0;font-family:var(--serif);font-size:1.2rem;flex:1}
+.bar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--glass)}
+.bar{position:sticky}
+.bar button{background:rgba(255,255,255,.16);border:0;border-radius:12px;color:#fff;padding:10px 14px;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 4px;scrollbar-width:none;max-width:560px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:8px 16px;font-weight:600}
+.chip.on{background:var(--green);color:#fff}
+.sos{
+  margin:12px 0 4px;background:#fdebe9;border:2px solid #f3b9b4;color:#7a1a14;border-radius:var(--r);
+  padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;
+}
+.sos a{background:var(--red);color:#fff;text-decoration:none;border-radius:12px;padding:10px 16px;font-weight:700;white-space:nowrap}
+.day{margin:22px 0 8px;font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--green-d);display:flex;align-items:center;gap:8px}
+.tag{background:var(--gold);color:#3b2a00;border-radius:8px;padding:2px 8px;font-size:.8rem;font-weight:800;letter-spacing:.04em}
+.card{border-left:6px solid var(--gold);background:var(--card);border-radius:var(--r);padding:14px 16px;margin:0 0 12px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card.now{border:2px solid var(--gold);border-left:6px solid var(--gold)}
+.card.holy{border-left-color:#5b2a86}
+.blurb{color:var(--muted);font-size:.98rem;margin-top:6px}
+.added{color:var(--green);font-weight:800;padding:9px 4px}
+.ch{display:flex;gap:12px;align-items:flex-start}
+.ico{font-size:1.7rem;line-height:1.1}
+.ct{flex:1;min-width:0}
+.ct h3{margin:0;font-family:var(--serif);font-size:1.18rem;line-height:1.25;overflow-wrap:anywhere}
+.when{color:var(--muted);font-size:.98rem}
+.row{margin-top:10px;font-size:1rem;overflow-wrap:anywhere}
+.row .k{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ref{
+  font:700 1.5rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;
+  background:#f2efe3;border:2px dashed #cfc7ad;border-radius:12px;padding:8px 12px;display:inline-block;margin-top:2px;
+}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.act{
+  border:2px solid var(--green);color:var(--green);background:#fff;text-decoration:none;
+  border-radius:12px;padding:9px 14px;font-weight:700;font-size:1rem;display:inline-block;
+}
+.act.solid{background:var(--green);color:#fff}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.thumb{
+  width:96px;height:96px;border-radius:12px;border:2px solid var(--green);background:#fff center/cover no-repeat;
+  display:flex;align-items:flex-end;justify-content:center;padding:0;overflow:hidden;position:relative;
+}
+.thumb span{background:rgba(7,61,39,.88);color:#fff;font-size:.72rem;font-weight:700;width:100%;padding:3px 0}
+.thumb.pdf{background:#f2efe3;align-items:center;flex-direction:column;justify-content:center;gap:2px;color:var(--green-d);font-weight:800}
+.empty{text-align:center;color:var(--muted);padding:40px 12px}
+.empty .act{margin-top:14px}
+.notes{white-space:pre-wrap}
+.fab{
+  position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+  background:var(--gold);color:#3b2a00;border:0;border-radius:999px;padding:14px 22px;font-weight:800;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);font-size:1.05rem;z-index:6;
+}
+
+/* ---------- Sheets / viewer ---------- */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--cream);overflow-y:auto;display:none;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.sheet.on{display:block}
+.sheet .bar{position:sticky}
+label.f{display:block;margin:14px 0 4px;font-weight:700;font-size:.95rem}
+.in{width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.in:focus{outline:3px solid var(--gold);border-color:var(--green)}
+textarea.in{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filelist{margin-top:8px}
+.fl{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:6px;font-size:.95rem}
+.fl button{border:0;background:none;color:var(--red);font-weight:700}
+.save{width:100%;margin-top:22px;background:var(--green);color:#fff;border:0;border-radius:14px;padding:16px;font-weight:800;font-size:1.15rem}
+.del{width:100%;margin-top:12px;background:#fff;color:var(--red);border:2px solid var(--red);border-radius:14px;padding:13px;font-weight:800}
+.hint{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+
+#viewer{background:#fff;z-index:30}
+#viewer .vb{position:sticky;top:0;background:var(--green);display:flex;gap:10px;padding:10px 14px;align-items:center}
+#viewer .vb b{flex:1;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#viewer .vb button,#viewer .vb a{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:700;text-decoration:none}
+#viewer img{display:block;width:100%;height:auto;background:#fff}
+#viewer iframe{display:block;width:100%;height:calc(100vh - 64px);border:0}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:50;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.warn{background:#fff4d6;border:1px solid #ecd28b;border-radius:12px;padding:10px 12px;margin:12px 0;font-size:.95rem}
+.setrow{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:12px 0}
+.setrow h4{margin:0 0 4px}
+.setrow p{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<section class="screen on" id="home">
+  <div class="wrap">
+    <div class="home-top">
+      <h1 id="homeTitle">My Ireland Trip</h1>
+      <div class="count" id="homeCount">&nbsp;</div>
+    </div>
+
+    <button class="bigbtn" id="goTrip" aria-label="Open my trip">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="32" cy="26" r="15" stroke-width="3.5"/>
+        <path d="M28 4h8v50h-8z M10 22h44v8H10z" fill="currentColor" stroke="none"/>
+        <path d="M24 56h16v5H24z" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="big">MY TRIP</span>
+      <span class="sub">Tap to see everything</span>
+    </button>
+
+    <div class="next" id="homeNext"><div class="lab">Next up</div><div class="what">&nbsp;</div></div>
+
+    <div class="home-foot">
+      <button class="linkbtn" id="goAdd">+ Add something</button>
+      <button class="linkbtn" id="goSites">Holy sites</button>
+      <button class="linkbtn" id="goSettings">Settings</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRIP ============ -->
+<section class="screen" id="trip">
+  <div class="bar">
+    <button id="tripBack" aria-label="Back to home">&larr; Home</button>
+    <h2 id="tripTitle">My trip</h2>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="wrap" id="list" style="padding-bottom:96px"></div>
+  <button class="fab" id="fabAdd">+ Add</button>
+</section>
+
+<!-- ============ EDIT SHEET ============ -->
+<section class="sheet" id="edit">
+  <div class="bar"><button id="editCancel">Cancel</button><h2 id="editHead">Add something</h2></div>
+  <div class="wrap">
+    <label class="f" for="fType">What is it?</label>
+    <select class="in" id="fType">
+      <option value="flight">✈️ Flight</option>
+      <option value="stay">🏨 Hotel / place to stay</option>
+      <option value="site">⛪ Church / holy site to visit</option>
+      <option value="service">🕯️ Mass or service</option>
+      <option value="ticket">🎟️ Ticket / tour / booking</option>
+      <option value="transport">🚆 Train / bus / car / ferry</option>
+      <option value="info">☎️ Important number or info</option>
+      <option value="other">📝 Something else</option>
+    </select>
+
+    <label class="f" for="fTitle">Name</label>
+    <input class="in" id="fTitle" placeholder="e.g. Aer Lingus flight to Dublin" autocomplete="off">
+
+    <div class="two">
+      <div><label class="f" for="fDate" id="lDate">Date</label><input class="in" type="date" id="fDate"></div>
+      <div><label class="f" for="fTime" id="lTime">Time</label><input class="in" type="time" id="fTime"></div>
+    </div>
+    <div id="endWrap" style="display:none">
+      <label class="f" for="fEnd">Check-out date</label>
+      <input class="in" type="date" id="fEnd">
+    </div>
+
+    <label class="f" for="fAddr">Address or place</label>
+    <input class="in" id="fAddr" placeholder="e.g. 12 Example Street, Dublin" autocomplete="off">
+
+    <label class="f" for="fRef">Confirmation / booking number</label>
+    <input class="in" id="fRef" placeholder="e.g. ABC123" autocapitalize="characters" autocomplete="off">
+
+    <label class="f" for="fPhone">Phone number</label>
+    <input class="in" id="fPhone" type="tel" placeholder="e.g. +353 1 234 5678" autocomplete="off">
+
+    <label class="f" for="fNotes">Notes (Mass times, what to bring, door code...)</label>
+    <textarea class="in" id="fNotes" placeholder="Mass at 10am, check-in after 3pm, door code..."></textarea>
+
+    <label class="f">Tickets &amp; documents</label>
+    <input type="file" id="fFiles" accept="image/*,application/pdf" multiple hidden>
+    <button class="act" id="pickFiles" type="button">📎 Add photo or PDF</button>
+    <p class="hint">Screenshots of QR codes and barcodes work best. They stay on this phone and open with no signal.</p>
+    <div class="filelist" id="fileList"></div>
+
+    <button class="save" id="saveItem">Save</button>
+    <button class="del" id="delItem" style="display:none">Delete this</button>
+    <div style="height:30px"></div>
+  </div>
+</section>
+
+<!-- ============ SETTINGS SHEET ============ -->
+<section class="sheet" id="settings">
+  <div class="bar"><button id="setBack">&larr; Back</button><h2>Settings &amp; sharing</h2></div>
+  <div class="wrap">
+    <div id="storeWarn"></div>
+
+    <div class="setrow">
+      <h4>Trip name</h4>
+      <input class="in" id="sName" placeholder="My Ireland Trip">
+    </div>
+
+    <div class="setrow">
+      <h4>Send this trip to another phone</h4>
+      <p>Makes one file with every booking and ticket image. Text or email it, then open the app on the other phone and choose “Load a trip file”.</p>
+      <button class="act solid" id="doExport">Save / share trip file</button>
+    </div>
+
+    <div class="setrow">
+      <h4>Load a trip file</h4>
+      <p>Adds everything from a trip file to this phone. Nothing here is erased.</p>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <button class="act" id="doImport">Choose trip file</button>
+    </div>
+
+    <div class="setrow">
+      <h4>Try it with sample bookings</h4>
+      <p>Adds clearly marked “(sample)” items so you can see how it looks.</p>
+      <button class="act" id="doSample">Add sample trip</button>
+    </div>
+
+    <div class="setrow">
+      <h4>Start over</h4>
+      <p>Erases every booking and ticket from this phone.</p>
+      <button class="act" id="doClear" style="border-color:var(--red);color:var(--red)">Erase everything</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOLY SITES SHEET ============ -->
+<section class="sheet" id="sites">
+  <div class="bar"><button id="sitesBack">&larr; Back</button><h2>Holy sites of Ireland</h2></div>
+  <div class="wrap">
+    <p class="hint">Tap “Add to my trip” on the places she is visiting. They go into her trip list, where she can add the date, Mass times and notes. Check opening and Mass times before travelling.</p>
+    <div id="siteList"></div>
+  </div>
+</section>
+
+<!-- ============ TICKET VIEWER ============ -->
+<section class="sheet" id="viewer">
+  <div class="vb"><button id="vClose">Close</button><b id="vName"></b><a id="vOpen" target="_blank" rel="noopener" style="display:none">Open</a></div>
+  <div id="vBody"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   Storage: IndexedDB on the phone. Falls back to memory only
+   (with a visible warning) if the browser refuses.
+   ========================================================= */
+const Store = (() => {
+  let db = null, mem = { items: new Map(), meta: new Map() }, ok = false;
+  const open = () => new Promise((res, rej) => {
+    const r = indexedDB.open('ireland-trip', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('items', { keyPath: 'id' }); r.result.createObjectStore('meta'); };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  const tx = (store, mode, fn) => new Promise((res, rej) => {
+    const t = db.transaction(store, mode); const s = t.objectStore(store);
+    const out = fn(s); t.oncomplete = () => res(out && 'result' in out ? out.result : undefined); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+  });
+  return {
+    async init() { try { db = await open(); ok = true; } catch (e) { ok = false; } return ok; },
+    get persistent() { return ok; },
+    async all() { if (!ok) return [...mem.items.values()]; return tx('items', 'readonly', s => s.getAll()); },
+    async put(it) { if (!ok) { mem.items.set(it.id, it); return; } return tx('items', 'readwrite', s => s.put(it)); },
+    async del(id) { if (!ok) { mem.items.delete(id); return; } return tx('items', 'readwrite', s => s.delete(id)); },
+    async clear() { if (!ok) { mem.items.clear(); return; } return tx('items', 'readwrite', s => s.clear()); },
+    async getMeta(k) { if (!ok) return mem.meta.get(k); return tx('meta', 'readonly', s => s.get(k)); },
+    async setMeta(k, v) { if (!ok) { mem.meta.set(k, v); return; } return tx('meta', 'readwrite', s => s.put(v, k)); },
+  };
+})();
+
+
+const SITES = [
+  { name: 'Knock Shrine', where: 'Knock, Co. Mayo', blurb: "Ireland's National Marian Shrine, where an apparition of Mary, St Joseph and St John was reported in 1879." },
+  { name: 'Croagh Patrick', where: 'Murrisk, Co. Mayo', blurb: "The mountain climbed in honour of St Patrick, who is said to have fasted on its summit. A steep, rocky climb; sturdy shoes needed." },
+  { name: 'Lough Derg, St Patrick’s Purgatory', where: 'Co. Donegal', blurb: 'Pilgrimage island in a lake. The traditional pilgrimage is a demanding fast with prayer and runs only in the summer season. Needs booking ahead.' },
+  { name: 'Armagh, the two St Patrick’s Cathedrals', where: 'Armagh City', blurb: 'The ecclesiastical capital of Ireland. A Church of Ireland and a Catholic cathedral, both named for St Patrick, stand on facing hills.' },
+  { name: 'Glendalough monastic site', where: 'Co. Wicklow', blurb: 'Sixth-century monastery founded by St Kevin, with a round tower, ancient churches and two lakes in a wooded valley.' },
+  { name: 'Clonmacnoise monastic site', where: 'near Shannonbridge, Co. Offaly', blurb: 'Monastery founded by St Ciarán in the sixth century on the River Shannon: round towers, high crosses and church ruins.' },
+  { name: 'St Brigid’s Cathedral, Kildare', where: 'Kildare Town', blurb: 'Cathedral in the town of St Brigid, with a medieval round tower you can climb on guided visits.' },
+  { name: 'Rock of Cashel', where: 'Cashel, Co. Tipperary', blurb: 'Hilltop group of medieval church buildings, including a round tower, a Romanesque chapel and a Gothic cathedral.' },
+  { name: 'St Patrick’s Cathedral, Dublin', where: 'Patrick Street, Dublin 8', blurb: 'The national cathedral of the Church of Ireland, founded in the 1190s. Near the well traditionally linked to St Patrick.' },
+  { name: 'Whitefriar Street Church', where: 'Aungier Street, Dublin 2', blurb: 'Carmelite church in central Dublin that holds relics of St Valentine.' },
+  { name: 'Holy Cross Abbey', where: 'Thurles, Co. Tipperary', blurb: 'Restored Cistercian abbey that keeps a relic believed to be a piece of the True Cross. A working place of worship today.' },
+  { name: 'Skellig Michael', where: 'off Co. Kerry', blurb: 'Early monastery on a rocky island, with stone beehive huts. Boat landings are limited, weather dependent, and booked well in advance.' },
+];
+
+/* ========================================================= helpers */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2));
+const pad = n => String(n).padStart(2, '0');
+const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmtDay = s => parseDate(s).toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long' });
+const fmtShort = s => parseDate(s).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' });
+const fmtTime = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${pad(m)} ${h < 12 ? 'am' : 'pm'}`; };
+const mapsUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const telHref = p => 'tel:' + String(p).replace(/[^\d+]/g, '');
+const dayDiff = (a, b) => Math.round((parseDate(a) - parseDate(b)) / 864e5);
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
+
+const TYPES = {
+  flight:    { ico: '✈️', label: 'Flights',   chip: 'Flights' },
+  stay:      { ico: '🏨', label: 'Stays',     chip: 'Stays' },
+  site:      { ico: '⛪', label: 'Holy sites', chip: 'Holy sites' },
+  service:   { ico: '🕯️', label: 'Mass & services', chip: 'Mass & services' },
+  ticket:    { ico: '🎟️', label: 'Tickets',   chip: 'Tickets' },
+  transport: { ico: '🚆', label: 'Transport', chip: 'Getting around' },
+  info:      { ico: '☎️', label: 'Info',      chip: 'Numbers & info' },
+  other:     { ico: '📝', label: 'Other',     chip: 'Other' },
+};
+
+/* ========================================================= state */
+let items = [], meta = { name: 'My Ireland Trip' }, filter = 'all', editing = null, pending = [], blobUrls = [];
+
+async function load() {
+  items = (await Store.all()) || [];
+  const m = await Store.getMeta('trip'); if (m) meta = { ...meta, ...m };
+}
+const stamp = it => it.date ? `${it.date}T${it.time || '00:00'}` : null;
+const sorted = list => [...list].sort((a, b) => {
+  const sa = stamp(a), sb = stamp(b);
+  if (sa && sb) return sa < sb ? -1 : sa > sb ? 1 : 0;
+  if (sa) return -1; if (sb) return 1;
+  return (a.title || '').localeCompare(b.title || '');
+});
+
+/* ========================================================= navigation */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  window.scrollTo(0, 0);
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+}
+function sheet(id, on) { $(id).classList.toggle('on', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) $(id).scrollTop = 0; }
+
+/* ========================================================= HOME */
+function renderHome() {
+  $('homeTitle').textContent = meta.name || 'My Ireland Trip';
+  document.title = meta.name || 'My Ireland Trip';
+  const dated = sorted(items.filter(i => i.date));
+  const today = isoDate(new Date());
+  let count = '';
+  if (dated.length) {
+    const first = dated[0].date, last = dated.reduce((m, i) => (i.endDate || i.date) > m ? (i.endDate || i.date) : m, dated[0].date);
+    const toStart = dayDiff(first, today);
+    if (toStart > 1) count = `${toStart} days to go 🙏`;
+    else if (toStart === 1) count = 'Tomorrow! 🙏';
+    else if (today <= last) count = `Day ${dayDiff(today, first) + 1} of your pilgrimage 🙏`;
+    else count = 'Welcome home 🙏';
+  } else count = items.length ? 'Tap the big button' : 'Nothing added yet';
+  $('homeCount').textContent = count;
+
+  const now = `${today}T${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
+  const up = dated.find(i => stamp(i) >= now || (i.date === today && !i.time));
+  const box = $('homeNext').querySelector('.what');
+  if (up) {
+    const when = up.date === today ? 'Today' : fmtShort(up.date);
+    box.textContent = `${TYPES[up.type]?.ico || ''} ${up.title}  ·  ${when}${up.time ? ' ' + fmtTime(up.time) : ''}`;
+  } else box.textContent = items.length ? 'Nothing coming up' : 'Tap “+ Add something” to begin';
+}
+
+/* ========================================================= TRIP */
+function releaseUrls() { blobUrls.forEach(u => URL.revokeObjectURL(u)); blobUrls = []; }
+
+function renderChips() {
+  const present = new Set(items.map(i => i.type));
+  const opts = [['all', 'Everything'], ...Object.keys(TYPES).filter(t => present.has(t)).map(t => [t, TYPES[t].chip])];
+  if (!opts.some(o => o[0] === filter)) filter = 'all';
+  $('chips').innerHTML = opts.map(([k, l]) => `<button class="chip ${k === filter ? 'on' : ''}" data-f="${k}">${esc(l)}</button>`).join('');
+}
+
+function cardHtml(it, today) {
+  const T = TYPES[it.type] || TYPES.other;
+  let when = '';
+  if (it.type === 'stay') {
+    when = [it.time ? `Check-in ${fmtTime(it.time)}` : 'Check-in', it.endDate ? `· Check-out ${fmtShort(it.endDate)}` : ''].join(' ');
+  } else if (it.time) when = fmtTime(it.time);
+  const nowCls = (it.date === today ? ' now' : '') + ((it.type === 'site' || it.type === 'service') ? ' holy' : '');
+  const rows = [];
+  if (it.blurb) rows.push(`<div class="blurb">${esc(it.blurb)}</div>`);
+  if (it.ref) rows.push(`<div class="row"><span class="k">Confirmation number (tap to copy)</span><button class="ref" data-copy="${esc(it.ref)}">${esc(it.ref)}</button></div>`);
+  if (it.address) rows.push(`<div class="row"><span class="k">Address</span>${esc(it.address)}</div>`);
+  if (it.notes) rows.push(`<div class="row"><span class="k">Notes</span><span class="notes">${esc(it.notes)}</span></div>`);
+  const acts = [];
+  if (it.address) acts.push(`<a class="act solid" target="_blank" rel="noopener" href="${mapsUrl(it.address)}">📍 Directions</a>`);
+  if (it.phone) acts.push(`<a class="act" href="${telHref(it.phone)}">📞 ${esc(it.phone)}</a>`);
+  acts.push(`<button class="act" data-edit="${it.id}">✏️ Edit</button>`);
+  const thumbs = (it.files || []).map((f, i) => {
+    const isImg = (f.type || '').startsWith('image/');
+    if (isImg) { const u = URL.createObjectURL(f.blob); blobUrls.push(u); return `<button class="thumb" data-open="${it.id}:${i}" style="background-image:url('${u}')" aria-label="Show ${esc(f.name)}"><span>OPEN</span></button>`; }
+    return `<button class="thumb pdf" data-open="${it.id}:${i}" aria-label="Show ${esc(f.name)}"><div style="font-size:1.5rem">📄</div><div>PDF</div></button>`;
+  }).join('');
+  return `<article class="card${nowCls}">
+    <div class="ch"><div class="ico">${T.ico}</div><div class="ct"><h3>${esc(it.title)}</h3>${when ? `<div class="when">${esc(when)}</div>` : ''}</div></div>
+    ${rows.join('')}
+    ${thumbs ? `<div class="thumbs">${thumbs}</div>` : ''}
+    <div class="acts">${acts.join('')}</div>
+  </article>`;
+}
+
+function renderTrip() {
+  releaseUrls();
+  $('tripTitle').textContent = meta.name || 'My trip';
+  renderChips();
+  const list = sorted(items.filter(i => filter === 'all' || i.type === filter));
+  const today = isoDate(new Date());
+  if (!items.length) {
+    $('list').innerHTML = `<div class="empty"><div style="font-size:3rem">⛪</div><p>Nothing here yet.<br>Add a flight, hotel or ticket to begin.</p><button class="act solid" data-add="1">+ Add something</button></div>`;
+    return;
+  }
+  let html = `<div class="sos"><span>🚨 Emergency in Ireland<br><small style="font-weight:500">Police, ambulance, fire</small></span><a href="tel:112">Call 112</a></div>`;
+  let lastDay = '__';
+  for (const it of list) {
+    const day = it.date || '';
+    if (day !== lastDay) {
+      html += day
+        ? `<div class="day">${esc(fmtDay(day))}${day === today ? ' <span class="tag">TODAY</span>' : ''}</div>`
+        : `<div class="day">Good to have</div>`;
+      lastDay = day;
+    }
+    html += cardHtml(it, today);
+  }
+  $('list').innerHTML = html;
+}
+
+/* ========================================================= VIEWER */
+let viewerUrl = null;
+function openFile(id, idx) {
+  const it = items.find(i => i.id === id); const f = it?.files?.[idx]; if (!f) return;
+  if (viewerUrl) URL.revokeObjectURL(viewerUrl);
+  viewerUrl = URL.createObjectURL(f.blob);
+  $('vName').textContent = f.name || it.title;
+  const body = $('vBody'), open = $('vOpen');
+  if ((f.type || '').startsWith('image/')) {
+    body.innerHTML = `<img alt="${esc(f.name)}" src="${viewerUrl}">`; open.style.display = 'none';
+  } else {
+    body.innerHTML = `<iframe title="${esc(f.name)}" src="${viewerUrl}"></iframe>`;
+    open.href = viewerUrl; open.style.display = ''; open.textContent = 'Open full screen';
+  }
+  sheet('viewer', true);
+}
+
+
+/* ========================================================= HOLY SITES */
+function renderSites() {
+  const have = new Set(items.filter(i => i.type === 'site').map(i => i.title));
+  $('siteList').innerHTML = SITES.map((s, i) => `<article class="card holy">
+    <div class="ch"><div class="ico">⛪</div><div class="ct"><h3>${esc(s.name)}</h3><div class="when">${esc(s.where)}</div></div></div>
+    <div class="blurb">${esc(s.blurb)}</div>
+    <div class="acts">
+      <a class="act" target="_blank" rel="noopener" href="${mapsUrl(s.name + ', ' + s.where + ', Ireland')}">📍 Map</a>
+      ${have.has(s.name) ? '<span class="added">✓ In my trip</span>' : `<button class="act solid" data-addsite="${i}">+ Add to my trip</button>`}
+    </div></article>`).join('');
+}
+async function addSite(i) {
+  const s = SITES[i];
+  await Store.put({ id: uid(), type: 'site', title: s.name, date: '', time: '', endDate: '', address: s.name + ', ' + s.where + ', Ireland', ref: '', phone: '', notes: '', blurb: s.blurb, files: [] });
+  await load(); renderSites(); renderHome(); toast('Added to your trip ✓');
+}
+
+/* ========================================================= EDIT */
+function syncTypeUi() {
+  const t = $('fType').value;
+  $('endWrap').style.display = t === 'stay' ? '' : 'none';
+  $('lDate').textContent = t === 'stay' ? 'Check-in date' : 'Date';
+  $('lTime').textContent = t === 'stay' ? 'Check-in time' : 'Time';
+}
+function renderFileList() {
+  $('fileList').innerHTML = pending.map((f, i) => `<div class="fl"><span>${(f.type || '').startsWith('image/') ? '🖼️' : '📄'} ${esc(f.name)}</span><button data-rm="${i}">Remove</button></div>`).join('');
+}
+function openEdit(id, presetType) {
+  editing = id ? items.find(i => i.id === id) : null;
+  const it = editing || { type: presetType || 'ticket' };
+  $('editHead').textContent = editing ? 'Edit' : 'Add something';
+  $('fType').value = it.type; $('fTitle').value = it.title || ''; $('fDate').value = it.date || ''; $('fTime').value = it.time || '';
+  $('fEnd').value = it.endDate || ''; $('fAddr').value = it.address || ''; $('fRef').value = it.ref || ''; $('fPhone').value = it.phone || ''; $('fNotes').value = it.notes || '';
+  pending = (it.files || []).map(f => ({ ...f }));
+  $('delItem').style.display = editing ? '' : 'none'; $('delItem').textContent = 'Delete this';
+  syncTypeUi(); renderFileList(); sheet('edit', true);
+}
+async function saveItem() {
+  const title = $('fTitle').value.trim();
+  if (!title) { toast('Please give it a name'); $('fTitle').focus(); return; }
+  const it = {
+    id: editing?.id || uid(), type: $('fType').value, title,
+    date: $('fDate').value, time: $('fTime').value, endDate: $('fEnd').value,
+    blurb: editing?.blurb || '', address: $('fAddr').value.trim(), ref: $('fRef').value.trim(), phone: $('fPhone').value.trim(), notes: $('fNotes').value.trim(),
+    files: pending,
+  };
+  try { await Store.put(it); } catch (e) { toast('Could not save. Phone storage may be full.'); return; }
+  await load(); sheet('edit', false); renderHome(); renderChips();
+  if ($('trip').classList.contains('on')) renderTrip();
+  toast('Saved ✓');
+}
+
+/* ========================================================= SHARE / IMPORT */
+const blobToDataUrl = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(b); });
+async function buildExport() {
+  const out = [];
+  for (const it of items) {
+    const files = [];
+    for (const f of it.files || []) files.push({ name: f.name, type: f.type, data: await blobToDataUrl(f.blob) });
+    out.push({ ...it, files });
+  }
+  return JSON.stringify({ app: 'ireland-trip', version: 1, meta, items: out });
+}
+async function doExport() {
+  if (!items.length) { toast('Nothing to share yet'); return; }
+  const json = await buildExport();
+  const name = `${(meta.name || 'ireland-trip').replace(/[^\w]+/g, '-').toLowerCase()}.json`;
+  const file = new File([json], name, { type: 'application/json' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: meta.name }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const url = URL.createObjectURL(file); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000); toast('Trip file saved');
+}
+async function doImport(file) {
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.app !== 'ireland-trip' || !Array.isArray(data.items)) throw new Error('bad');
+    let n = 0;
+    for (const raw of data.items) {
+      const files = [];
+      for (const f of raw.files || []) files.push({ name: f.name, type: f.type, blob: await (await fetch(f.data)).blob() });
+      await Store.put({ ...raw, id: raw.id || uid(), files }); n++;
+    }
+    if (data.meta?.name) { meta = { ...meta, ...data.meta }; await Store.setMeta('trip', meta); }
+    await load(); renderHome(); toast(`Loaded ${n} item${n === 1 ? '' : 's'} ✓`); sheet('settings', false);
+  } catch (e) { toast('That does not look like a trip file'); }
+}
+
+function sampleItems() {
+  const base = new Date(); base.setDate(base.getDate() + 21);
+  const d = n => { const x = new Date(base); x.setDate(x.getDate() + n); return isoDate(x); };
+  return [
+    { type: 'flight', title: 'Flight to Dublin (sample)', date: d(0), time: '18:30', address: 'Dublin Airport, Swords, Co. Dublin', ref: 'SAMPLE1', notes: 'Arrive 3 hours early. Passport in the carry-on.' },
+    { type: 'stay', title: 'Dublin hotel (sample)', date: d(1), time: '15:00', endDate: d(4), address: 'Temple Bar, Dublin 2', ref: 'HOTEL-SAMPLE', phone: '+353 1 000 0000', notes: 'Breakfast 7 to 10 am. Ask about early luggage drop.' },
+    { type: 'site', title: "St Patrick's Cathedral, Dublin (sample)", date: d(2), time: '10:00', address: 'Patrick Street, Dublin 8', notes: 'Check visiting hours and service times.' },
+    { type: 'service', title: 'Sunday Mass (sample)', date: d(1), time: '11:00', address: 'Whitefriar Street Church, Aungier Street, Dublin 2', notes: 'Arrive 15 minutes early.' },
+    { type: 'transport', title: 'Train to Galway (sample)', date: d(4), time: '09:15', address: 'Heuston Station, Dublin 8', ref: 'TRAIN-SAMPLE', notes: 'Platform shown 20 minutes before departure.' },
+    { type: 'stay', title: 'Galway B&B (sample)', date: d(4), time: '14:00', endDate: d(7), address: 'Salthill, Galway', phone: '+353 91 000 000' },
+    { type: 'ticket', title: 'Knock Shrine coach tour (sample)', date: d(5), time: '08:30', address: 'Galway Coach Station', ref: 'KNOCK-SAMPLE', notes: 'Bring a rain jacket and a warm layer.' },
+    { type: 'info', title: 'Hotel front desk (sample)', phone: '+353 1 000 0000', notes: 'Door code and wifi password go here.' },
+  ];
+}
+
+/* ========================================================= wire up */
+async function init() {
+  await Store.init(); await load(); renderHome();
+  if (!Store.persistent) $('storeWarn').innerHTML = '<div class="warn">⚠️ This browser is not letting the app save. Open it in Safari or Chrome, not inside another app.</div>';
+
+  $('goTrip').onclick = () => { renderTrip(); show('trip'); };
+  $('tripBack').onclick = () => { renderHome(); show('home'); };
+  $('goAdd').onclick = () => openEdit(null);
+  $('fabAdd').onclick = () => openEdit(null);
+  $('goSites').onclick = () => { renderSites(); sheet('sites', true); };
+  $('sitesBack').onclick = () => { sheet('sites', false); if ($('trip').classList.contains('on')) renderTrip(); };
+  $('siteList').onclick = e => { const b = e.target.closest('[data-addsite]'); if (b) addSite(+b.dataset.addsite); };
+  $('goSettings').onclick = () => { $('sName').value = meta.name || ''; sheet('settings', true); };
+  $('setBack').onclick = async () => { meta.name = $('sName').value.trim() || 'My Ireland Trip'; await Store.setMeta('trip', meta); renderHome(); if ($('trip').classList.contains('on')) renderTrip(); sheet('settings', false); };
+
+  $('chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; renderTrip(); };
+  $('list').onclick = async e => {
+    const c = e.target.closest('[data-copy]'); if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast('Copied ✓'); } catch (_) { toast('Press and hold the number to copy'); } return; }
+    const o = e.target.closest('[data-open]'); if (o) { const [id, i] = o.dataset.open.split(':'); openFile(id, +i); return; }
+    const ed = e.target.closest('[data-edit]'); if (ed) { openEdit(ed.dataset.edit); return; }
+    if (e.target.closest('[data-add]')) openEdit(null);
+  };
+
+  $('fType').onchange = syncTypeUi;
+  $('editCancel').onclick = () => sheet('edit', false);
+  $('saveItem').onclick = saveItem;
+  $('delItem').onclick = async () => {
+    const b = $('delItem');
+    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for good'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Delete this'; }, 4000); return; }
+    b.dataset.armed = ''; await Store.del(editing.id); await load(); sheet('edit', false); renderHome(); renderTrip(); toast('Deleted');
+  };
+  $('pickFiles').onclick = () => $('fFiles').click();
+  $('fFiles').onchange = e => { for (const f of e.target.files) pending.push({ name: f.name, type: f.type || (f.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg'), blob: f }); e.target.value = ''; renderFileList(); };
+  $('fileList').onclick = e => { const b = e.target.closest('[data-rm]'); if (!b) return; pending.splice(+b.dataset.rm, 1); renderFileList(); };
+
+  $('vClose').onclick = () => { sheet('viewer', false); $('vBody').innerHTML = ''; };
+  $('doExport').onclick = doExport;
+  $('doImport').onclick = () => $('importFile').click();
+  $('importFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) doImport(f); };
+  $('doSample').onclick = async () => { for (const s of sampleItems()) await Store.put({ ...s, id: uid(), files: [] }); await load(); renderHome(); toast('Sample trip added'); sheet('settings', false); };
+  $('doClear').onclick = async () => {
+    const b = $('doClear');
+    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to erase everything'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Erase everything'; }, 4000); return; }
+    b.dataset.armed = ''; b.textContent = 'Erase everything'; await Store.clear(); await load(); renderHome(); toast('Everything erased'); sheet('settings', false);
+  };
+
+  // Keep the "next up" line and today's highlight fresh when she comes back to the app.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderHome(); if ($('trip').classList.contains('on')) renderTrip(); } });
+  window.addEventListener('hashchange', () => { if (location.hash === '#home') show('home'); });
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { try { navigator.serviceWorker.register('sw.js'); } catch (_) {} }
+}
+init();
+</script>
+</body>
+</html>
